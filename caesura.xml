@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>caesura</Name>
+  <Repository>ghcr.io/rogueoneecho/caesura</Repository>
+  <Registry>https://github.com/RogueOneEcho/caesura</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/RogueOneEcho/caesura/discussions</Support>
+  <Project>https://github.com/RogueOneEcho/caesura</Project>
+  <Overview>Caesura is a command-line tool for automated verification and transcoding of FLAC audio files for gazelle-based music trackers (RED, OPS).&#xD;
+&#xD;
+Features:&#xD;
+- Source verification (lossless FLAC, tags, sample rate)&#xD;
+- Spectrogram generation for review&#xD;
+- Multi-threaded transcoding to FLAC, MP3 320, MP3 V0&#xD;
+- Automatic torrent file creation&#xD;
+- Batch processing of entire directories&#xD;
+&#xD;
+USAGE: This is a CLI tool. After installation:&#xD;
+1. Create your config.yml in the Config path&#xD;
+2. Open the container console&#xD;
+3. Run commands like: caesura verify [source]&#xD;
+&#xD;
+See documentation for config.yml format and full command reference.</Overview>
+  <Category>MediaApp:Music Productivity:</Category>
+  <WebUI/>
+  <TemplateURL>https://raw.githubusercontent.com/jdhill777/unraid-templates/main/caesura.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/RogueOneEcho/caesura/main/docs/logo.png</Icon>
+  <ExtraParams>--interactive --tty</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled></DateInstalled>
+  <DonateText>Support the developer</DonateText>
+  <DonateLink>https://github.com/RogueOneEcho/caesura</DonateLink>
+  <Requires>Membership on RED or OPS music tracker. You will need your announce URL and API key from your tracker.</Requires>
+  <Config Name="Config Path" Target="/config" Default="/mnt/user/appdata/caesura" Mode="rw" Description="Path to store config.yml - Create your config.yml file here with your announce_url and api_key" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/caesura</Config>
+  <Config Name="Content Path" Target="/content" Default="/mnt/user/data/media/music" Mode="ro" Description="Path to your music library (FLAC sources). Read-only for safety." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/data/media/music</Config>
+  <Config Name="Output Path" Target="/output" Default="/mnt/user/appdata/caesura/output" Mode="rw" Description="Path where transcoded files and torrents will be saved" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/caesura/output</Config>
+  <Config Name="Cache Path" Target="/cache" Default="/mnt/user/appdata/caesura/cache" Mode="rw" Description="Path for temporary cache files and queue tracking" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/caesura/cache</Config>
+</Container>
